@@ -265,6 +265,32 @@ h1, h2, h3 {
   color: #90cdf4;
 }
 
+.article-page {
+  max-width: 800px;
+  padding: 80px 24px 60px;
+}
+
+.article-title {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #1a202c;
+}
+
+.article-content {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #2d3748;
+}
+
+.dark .article-title {
+  color: #e2e8f0;
+}
+
+.dark .article-content {
+  color: #cbd5e0;
+}
+
 /* Dark mode */
 .dark {
   background-color: #1a202c;

@@ -5,6 +5,8 @@ const wspButton = document.getElementById('wspButton');
 const body = document.body;
 
 function showToast(message) {
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add('visible');
   toast.classList.remove('hidden');
@@ -16,33 +18,39 @@ function showToast(message) {
 }
 
 function updateThemeButton() {
-  themeButton.textContent = body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+  if (themeButton) {
+    themeButton.textContent = body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+  }
 }
 
 function setTheme(theme) {
-  if (theme === 'dark') {
-    body.classList.add('dark');
-  } else {
-    body.classList.remove('dark');
-  }
-  localStorage.setItem('theme', theme);
+  const nextTheme = theme === 'dark' ? 'dark' : 'light';
+
+  body.classList.toggle('dark', nextTheme === 'dark');
+  localStorage.setItem('theme', nextTheme);
   updateThemeButton();
 }
 
-helloButton.addEventListener('click', () => {
-  showToast('Hello! Thanks for visiting my portfolio.');
-});
+if (helloButton) {
+  helloButton.addEventListener('click', () => {
+    showToast('Hello! Thanks for visiting my portfolio.');
+  });
+}
 
-wspButton.addEventListener('click', () => {
-  showToast('WSP Twin activated!');
-  wspButton.classList.add('fade-out');
-  wspButton.disabled = true;
-});
+if (wspButton) {
+  wspButton.addEventListener('click', () => {
+    showToast('WSP Twin activated!');
+    wspButton.classList.add('fade-out');
+    wspButton.disabled = true;
+  });
+}
 
-themeButton.addEventListener('click', () => {
-  const nextTheme = body.classList.contains('dark') ? 'light' : 'dark';
-  setTheme(nextTheme);
-});
+if (themeButton) {
+  themeButton.addEventListener('click', () => {
+    const nextTheme = body.classList.contains('dark') ? 'light' : 'dark';
+    setTheme(nextTheme);
+  });
+}
 
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('theme');
